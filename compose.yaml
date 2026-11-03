@@ -1,0 +1,98 @@
+name: hadoop-visualization
+
+services:
+  storage-init:
+    image: apache/hadoop:3.5.0
+    user: "0:0"
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        chown 1001:100 /namenode /datanode
+        chown 1000:1000 /hive-data
+    volumes:
+      - namenode-data:/namenode
+      - datanode-data:/datanode
+      - hive-data:/hive-data
+
+  namenode:
+    image: apache/hadoop:3.5.0
+    hostname: namenode
+    env_file: hadoop.env
+    command: ["hdfs", "namenode"]
+    restart: unless-stopped
+    environment:
+      ENSURE_NAMENODE_DIR: /data/dfs/name
+    ports:
+      - "127.0.0.1:9870:9870"
+    volumes:
+      - namenode-data:/data
+      - ./data:/input:ro
+    depends_on:
+      storage-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:9870/"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    mem_limit: 768m
+
+  datanode:
+    image: apache/hadoop:3.5.0
+    hostname: datanode
+    env_file: hadoop.env
+    command: ["hdfs", "datanode"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9864:9864"
+    volumes:
+      - datanode-data:/data
+    depends_on:
+      namenode:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:9864/"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    mem_limit: 512m
+
+  hive:
+    image: apache/hive:4.0.1
+    hostname: hive
+    restart: unless-stopped
+    environment:
+      SERVICE_NAME: hiveserver2
+      DB_DRIVER: derby
+      HIVESERVER2_PID_DIR: /tmp/hive-pids
+      SERVICE_OPTS: >-
+        -Xmx1G
+        -Djavax.jdo.option.ConnectionURL=jdbc:derby:;databaseName=/opt/hive/data/metastore_db;create=true
+        -Dhive.execution.engine=mr
+    volumes:
+      - hive-data:/opt/hive/data
+      - ./hive.sql:/hive.sql:ro
+      - ./data:/exports
+    tmpfs:
+      - /tmp/hive-pids:uid=1000,gid=1000,mode=0750
+    ports:
+      - "127.0.0.1:10000:10000"
+      - "127.0.0.1:10002:10002"
+    depends_on:
+      storage-init:
+        condition: service_completed_successfully
+      datanode:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "beeline -u jdbc:hive2://localhost:10000 -n hive --silent=true -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 20s
+      timeout: 20s
+      retries: 6
+      start_period: 60s
+    mem_limit: 1536m
+
+volumes:
+  namenode-data:
+  datanode-data:
+  hive-data:
