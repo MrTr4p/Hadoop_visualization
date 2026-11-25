@@ -1,0 +1,5 @@
+docker compose up -d --wait
+docker compose exec namenode hdfs dfs -mkdir -p /movie_tv/raw/pageviews_csv
+docker compose exec namenode hdfs dfs -put -f /input/pageviews.csv /movie_tv/raw/pageviews_csv/
+docker compose exec hive beeline -u jdbc:hive2://localhost:10000 -n hive -f /hive.sql
+docker compose down

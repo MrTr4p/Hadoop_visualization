@@ -3,4 +3,5 @@ __pycache__/
 .ipynb_checkpoints/
 *.pyc
 data/pageviews.jsonl
+data/pageviews.csv
 data/hive/
