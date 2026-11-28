@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1700" height="990" viewBox="0 0 1700 990" font-family="'Source Sans 3', 'Segoe UI', 'DejaVu Sans', Arial, sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker>
+<style>
+.title { font-size: 30px; font-weight: 700; fill: #111827; }
+.subtitle { font-size: 16px; fill: #4b5563; }
+.paneltitle { font-size: 16px; fill: #1f2937; text-anchor: middle; }
+.name { font-size: 17px; font-weight: 700; fill: #111827; text-anchor: middle; }
+.file { font-size: 13px; fill: #4b5563; text-anchor: middle; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; }
+.num { font-size: 15px; font-weight: 700; fill: #fff; text-anchor: middle; }
+.pilltext { font-size: 13px; font-style: italic; fill: #374151; text-anchor: middle; }
+.pipetext { font-size: 13px; font-style: italic; font-weight: 700; text-anchor: middle; }
+</style>
+
+<g id="globe">
+  <circle r="42" fill="#4ea8de"/>
+  <g stroke="#fff" stroke-width="3" fill="none">
+    <ellipse rx="18" ry="41"/><line x1="-41" x2="41"/><line y1="-41" y2="41"/>
+    <path d="M-36,-20 H36 M-36,20 H36"/>
+  </g>
+  <circle r="42" fill="none" stroke="#1f2937" stroke-width="3"/>
+</g>
+<g id="badge-bars">
+  <rect x="-18" y="-18" width="36" height="36" rx="7" fill="#fff" stroke="#1f2937" stroke-width="2.5"/>
+  <rect x="-11" y="2" width="6" height="9" fill="#2563eb"/><rect x="-3" y="-5" width="6" height="16" fill="#2563eb"/><rect x="5" y="-10" width="6" height="21" fill="#2563eb"/>
+</g>
+<g id="badge-bolt">
+  <circle r="18" fill="#f97316" stroke="#1f2937" stroke-width="2.5"/>
+  <path d="M3,-12 L-7,2 H0 L-3,12 L8,-3 H1 Z" fill="#fde047" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+</g>
+<g id="script">
+  <rect x="-55" y="-42" width="110" height="84" rx="6" fill="#fff" stroke="#1f2937" stroke-width="2.5"/>
+  <path d="M-55,-28 V-36 a6,6 0 0 1 6,-6 H49 a6,6 0 0 1 6,6 V-28 Z" fill="#f97316" stroke="#1f2937" stroke-width="2.5"/>
+  <rect x="-45" y="-19" width="30" height="26" rx="3" fill="#8b8cf7" stroke="#1f2937" stroke-width="2"/>
+  <g stroke="#e879a6" stroke-width="4" stroke-linecap="round">
+    <line x1="-6" y1="-14" x2="43" y2="-14"/><line x1="-6" y1="-4" x2="35" y2="-4"/><line x1="-6" y1="6" x2="43" y2="6"/>
+    <line x1="-45" y1="20" x2="43" y2="20"/><line x1="-45" y1="30" x2="25" y2="30"/>
+  </g>
+</g>
+<g id="pipe">
+  <rect x="-65" y="-20" width="130" height="40" fill="#cff4fc"/>
+  <path d="M-65,-20 H65 M-65,20 H65" stroke="#1f2937" stroke-width="2.5"/>
+  <ellipse cx="-65" rx="10" ry="20" fill="#bdeefa" stroke="#1f2937" stroke-width="2.5"/>
+  <ellipse cx="65" rx="10" ry="20" fill="#e8fcff" stroke="#1f2937" stroke-width="2.5"/>
+</g>
+<g id="servers">
+  <g id="unit">
+    <rect x="-62" y="-15" width="124" height="30" rx="6" fill="#6d74e8" stroke="#1f2937" stroke-width="2.5"/>
+    <rect x="-50" y="-5" width="16" height="10" rx="2" fill="#c7d2fe"/><rect x="-28" y="-5" width="16" height="10" rx="2" fill="#c7d2fe"/><rect x="-6" y="-5" width="16" height="10" rx="2" fill="#c7d2fe"/>
+    <circle cx="38" r="4" fill="#4ade80"/><circle cx="50" r="4" fill="#facc15"/>
+  </g>
+  <use href="#unit" y="-34"/><use href="#unit" y="34"/>
+</g>
+<g id="database">
+  <path d="M-45,-34 V34 A45,14 0 0 0 45,34 V-34" fill="#5b8def" stroke="#1f2937" stroke-width="2.5"/>
+  <path d="M-45,-11 A45,14 0 0 0 45,-11 M-45,12 A45,14 0 0 0 45,12" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+  <ellipse cy="-34" rx="45" ry="14" fill="#a5c4ff" stroke="#1f2937" stroke-width="2.5"/>
+  <g transform="translate(38,30)">
+    <polygon points="0,-17 15,-8.5 15,8.5 0,17 -15,8.5 -15,-8.5" fill="#facc15" stroke="#1f2937" stroke-width="2.5"/>
+    <polygon points="0,-8 7,-4 7,4 0,8 -7,4 -7,-4" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+  </g>
+</g>
+<g id="model">
+  <rect x="-44" y="-44" width="88" height="88" rx="14" fill="#8b5cf6" stroke="#1f2937" stroke-width="2.5"/>
+  <g stroke="#ede9fe" stroke-width="2.2">
+    <path d="M-24,-22 L0,-11 M-24,-22 L0,11 M-24,0 L0,-11 M-24,0 L0,11 M-24,22 L0,-11 M-24,22 L0,11 M0,-11 L24,0 M0,11 L24,0"/>
+  </g>
+  <g fill="#fff" stroke="#1f2937" stroke-width="2">
+    <circle cx="-24" cy="-22" r="6"/><circle cx="-24" r="6"/><circle cx="-24" cy="22" r="6"/>
+    <circle cy="-11" r="6"/><circle cy="11" r="6"/><circle cx="24" r="7" fill="#fde047"/>
+  </g>
+</g>
+<g id="monitor">
+  <rect x="-10" y="30" width="20" height="12" fill="#94a3b8" stroke="#1f2937" stroke-width="2.5"/>
+  <rect x="-30" y="41" width="60" height="7" rx="3" fill="#94a3b8" stroke="#1f2937" stroke-width="2.5"/>
+  <rect x="-58" y="-42" width="116" height="74" rx="7" fill="#e0f2fe" stroke="#1f2937" stroke-width="2.5"/>
+  <rect x="-46" y="2" width="12" height="20" fill="#2563eb" stroke="#1f2937" stroke-width="1.5"/>
+  <rect x="-30" y="-10" width="12" height="32" fill="#f97316" stroke="#1f2937" stroke-width="1.5"/>
+  <rect x="-14" y="-2" width="12" height="24" fill="#22c55e" stroke="#1f2937" stroke-width="1.5"/>
+  <path d="M6,14 L18,-2 L30,6 L46,-24" fill="none" stroke="#8b5cf6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="gear">
+  <g fill="#94a3b8" stroke="#1f2937" stroke-width="2.5">
+    <rect x="-8" y="-44" width="16" height="20" rx="3" transform="rotate(0)"/><rect x="-8" y="-44" width="16" height="20" rx="3" transform="rotate(45)"/><rect x="-8" y="-44" width="16" height="20" rx="3" transform="rotate(90)"/><rect x="-8" y="-44" width="16" height="20" rx="3" transform="rotate(135)"/><rect x="-8" y="-44" width="16" height="20" rx="3" transform="rotate(180)"/><rect x="-8" y="-44" width="16" height="20" rx="3" transform="rotate(225)"/><rect x="-8" y="-44" width="16" height="20" rx="3" transform="rotate(270)"/><rect x="-8" y="-44" width="16" height="20" rx="3" transform="rotate(315)"/>
+    <circle r="31"/>
+  </g>
+  <circle r="12" fill="#fff" stroke="#1f2937" stroke-width="2.5"/>
+</g>
+
+</defs>
+<rect width="1700" height="990" fill="#ffffff"/>
+<text x="40" y="58" class="title">Movie &amp; TV Interest: Big Data Pipeline</text>
+<text x="40" y="88" class="subtitle">Collects Wikipedia pageviews and live edits for 2,000 movie/TV articles, stores them in Hadoop, and predicts tomorrow's views</text>
+<rect x="40" y="130" width="220" height="510" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5"/>
+<text x="150.0" y="156" class="paneltitle">Data sources</text>
+<rect x="300" y="130" width="830" height="510" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="715.0" y="156" class="paneltitle">Streaming layer (streaming/)</text>
+<rect x="1170" y="130" width="490" height="770" fill="#fef9c3" stroke="#facc15" stroke-width="1.5"/>
+<text x="1415.0" y="156" class="paneltitle">Hadoop cluster (Docker)</text>
+<rect x="300" y="680" width="830" height="220" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+<text x="715.0" y="706" class="paneltitle">Analytics</text>
+<rect x="40" y="680" width="220" height="220" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="150.0" y="706" class="paneltitle">Settings</text>
+<use href="#globe" x="150" y="265"/>
+<use href="#badge-bars" x="182" y="297"/>
+<circle cx="110" cy="228" r="14" fill="#1f2937" stroke="#fff" stroke-width="3"/>
+<text x="110" y="233" class="num">1</text>
+<text x="150" y="345" class="name">Pageviews API</text>
+<text x="150" y="365" class="file">Wikipedia, daily</text>
+<use href="#globe" x="150" y="480"/>
+<use href="#badge-bolt" x="182" y="512"/>
+<circle cx="110" cy="443" r="14" fill="#1f2937" stroke="#fff" stroke-width="3"/>
+<text x="110" y="448" class="num">1</text>
+<text x="150" y="560" class="name">EventStreams</text>
+<text x="150" y="580" class="file">Wikimedia, live</text>
+<use href="#script" x="440" y="265"/>
+<circle cx="385" cy="223" r="14" fill="#1f2937" stroke="#fff" stroke-width="3"/>
+<text x="385" y="228" class="num">2</text>
+<text x="440" y="345" class="name">Pageviews producer</text>
+<text x="440" y="365" class="file">pageviews_producer.py</text>
+<use href="#script" x="440" y="480"/>
+<circle cx="385" cy="438" r="14" fill="#1f2937" stroke="#fff" stroke-width="3"/>
+<text x="385" y="443" class="num">2</text>
+<text x="440" y="560" class="name">Edits producer</text>
+<text x="440" y="580" class="file">edits_producer.py</text>
+<use href="#pipe" x="735" y="335"/>
+<circle cx="670" cy="305" r="14" fill="#1f2937" stroke="#fff" stroke-width="3"/>
+<text x="670" y="310" class="num">3</text>
+<text x="735" y="340" class="pipetext" fill="#1d4ed8">pageviews</text>
+<use href="#pipe" x="735" y="410"/>
+<text x="735" y="415" class="pipetext" fill="#c2410c">edits</text>
+<text x="735" y="475" class="name">Kafka</text>
+<text x="735" y="495" class="file">2 topics</text>
+<use href="#script" x="1010" y="372"/>
+<circle cx="955" cy="330" r="14" fill="#1f2937" stroke="#fff" stroke-width="3"/>
+<text x="955" y="335" class="num">4</text>
+<text x="1010" y="450" class="name">HDFS consumer</text>
+<text x="1010" y="470" class="file">hdfs_consumer.py</text>
+<use href="#servers" x="1415" y="280"/>
+<circle cx="1353" cy="246" r="14" fill="#1f2937" stroke="#fff" stroke-width="3"/>
+<text x="1353" y="251" class="num">5</text>
+<text x="1415" y="365" class="name">HDFS</text>
+<text x="1415" y="385" class="file">/movie_tv/stream/</text>
+<use href="#database" x="1415" y="630"/>
+<circle cx="1370" cy="598" r="14" fill="#1f2937" stroke="#fff" stroke-width="3"/>
+<text x="1370" y="603" class="num">6</text>
+<text x="1415" y="712" class="name">Hive</text>
+<text x="1415" y="732" class="file">hive/hive.sql</text>
+<use href="#model" x="1000" y="770"/>
+<circle cx="956" cy="726" r="14" fill="#1f2937" stroke="#fff" stroke-width="3"/>
+<text x="956" y="731" class="num">7</text>
+<text x="1000" y="845" class="name">Model</text>
+<text x="1000" y="865" class="file">model/model.ipynb</text>
+<use href="#monitor" x="470" y="768"/>
+<circle cx="412" cy="726" r="14" fill="#1f2937" stroke="#fff" stroke-width="3"/>
+<text x="412" y="731" class="num">8</text>
+<text x="470" y="845" class="name">Visualization</text>
+<text x="470" y="865" class="file">visualization.ipynb</text>
+<use href="#gear" x="150" y="770"/>
+<text x="150" y="845" class="name">config.py</text>
+<text x="150" y="865" class="file">dates, intervals</text>
+<path d="M196,265 H380" fill="none" stroke="#374151" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="238.3" y="252" width="103.4" height="26" rx="8" fill="#e5e7eb" stroke="#a3a3a3"/>
+<text x="290" y="269.5" class="pilltext">daily views</text>
+<path d="M196,480 H380" fill="none" stroke="#374151" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="242.0" y="467" width="96.0" height="26" rx="8" fill="#e5e7eb" stroke="#a3a3a3"/>
+<text x="290" y="484.5" class="pilltext">live edits</text>
+<path d="M499,265 H590 V335 H650" fill="none" stroke="#374151" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="564.2" y="287" width="51.6" height="26" rx="8" fill="#e5e7eb" stroke="#a3a3a3"/>
+<text x="590" y="304.5" class="pilltext">JSON</text>
+<path d="M499,480 H590 V410 H650" fill="none" stroke="#374151" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="564.2" y="432" width="51.6" height="26" rx="8" fill="#e5e7eb" stroke="#a3a3a3"/>
+<text x="590" y="449.5" class="pilltext">JSON</text>
+<path d="M812,335 H880 V372 H950" fill="none" stroke="#374151" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<path d="M812,410 H880 V372" fill="none" stroke="#374151" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="854.2" y="359" width="51.6" height="26" rx="8" fill="#e5e7eb" stroke="#a3a3a3"/>
+<text x="880" y="376.5" class="pilltext">read</text>
+<path d="M1069,372 H1250 V280 H1348" fill="none" stroke="#374151" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="1179.8" y="313" width="140.4" height="26" rx="8" fill="#e5e7eb" stroke="#a3a3a3"/>
+<text x="1250" y="330.5" class="pilltext">CSV every 60 min</text>
+<path d="M1415,395 V560" fill="none" stroke="#374151" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="1311.5" y="465" width="207.0" height="26" rx="8" fill="#e5e7eb" stroke="#a3a3a3"/>
+<text x="1415" y="482.5" class="pilltext">SQL tables over the files</text>
+<path d="M1370,660 H1000 V718" fill="none" stroke="#374151" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="1056.7" y="647" width="236.6" height="26" rx="8" fill="#e5e7eb" stroke="#a3a3a3"/>
+<text x="1175" y="664.5" class="pilltext">training data (every 10 days)</text>
+<path d="M940,770 H536" fill="none" stroke="#374151" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="662.4" y="757" width="155.2" height="26" rx="8" fill="#e5e7eb" stroke="#a3a3a3"/>
+<text x="740" y="774.5" class="pilltext">scores per retrain</text>
+<path d="M1415,740 V945 H470 V872" fill="none" stroke="#374151" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="799.5" y="932" width="281.0" height="26" rx="8" fill="#e5e7eb" stroke="#a3a3a3"/>
+<text x="940" y="949.5" class="pilltext">exports: top articles, daily totals</text>
+</svg>

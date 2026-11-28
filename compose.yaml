@@ -10,10 +10,12 @@ services:
       - |
         chown 1001:100 /namenode /datanode
         chown 1000:1000 /hive-data
+        chown 1000:1000 /kafka-logs
     volumes:
       - namenode-data:/namenode
       - datanode-data:/datanode
       - hive-data:/hive-data
+      - kafka-logs:/kafka-logs
 
   namenode:
     image: apache/hadoop:3.5.0
@@ -72,7 +74,7 @@ services:
         -Dhive.execution.engine=mr
     volumes:
       - hive-data:/opt/hive/data
-      - ./hive.sql:/hive.sql:ro
+      - ./hive:/hive:ro
       - ./data:/exports
     tmpfs:
       - /tmp/hive-pids:uid=1000,gid=1000,mode=0750
@@ -92,7 +94,25 @@ services:
       start_period: 60s
     mem_limit: 1536m
 
+  kafka:
+    image: apache/kafka:4.1.0
+    hostname: kafka
+    restart: unless-stopped
+    environment:
+      KAFKA_HEAP_OPTS: -Xmx512m -Xms512m
+    volumes:
+      - kafka-logs:/tmp/kraft-combined-logs
+    ports:
+      - "127.0.0.1:9092:9092"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+    mem_limit: 768m
+
 volumes:
   namenode-data:
   datanode-data:
   hive-data:
+  kafka-logs:

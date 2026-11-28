@@ -5,3 +5,7 @@ __pycache__/
 data/pageviews.jsonl
 data/pageviews.csv
 data/hive/
+data/stream/
+data/last_day.txt
+model/saved_models/
+logs/

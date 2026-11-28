@@ -1,5 +1,16 @@
 docker compose up -d --wait
-docker compose exec namenode hdfs dfs -mkdir -p /movie_tv/raw/pageviews_csv
-docker compose exec namenode hdfs dfs -put -f /input/pageviews.csv /movie_tv/raw/pageviews_csv/
-docker compose exec hive beeline -u jdbc:hive2://localhost:10000 -n hive -f /hive.sql
+mkdir -p data/stream model/saved_models logs
+docker compose exec namenode hdfs dfs -mkdir -p /movie_tv/stream/pageviews
+docker compose exec namenode hdfs dfs -mkdir -p /movie_tv/stream/edits
+
+./run_pipeline.sh
+tail -f logs/*.log
+
+docker compose up -d --wait
+python -m streaming.pageviews_producer
+python -m streaming.edits_producer
+python -m streaming.hdfs_consumer
+
+docker compose exec -T hive beeline -u jdbc:hive2://localhost:10000 -n hive -f /dev/stdin < hive/hive.sql
+
 docker compose down
