@@ -1,4 +1,3 @@
-
 import json
 import os
 import subprocess
@@ -22,12 +21,22 @@ consumer = KafkaConsumer(
 def upload(folder, rows):
     if not rows:
         return
-    file_name = f"{folder}-{time.strftime('%Y%m%d-%H%M%S')}.csv"
-    pd.DataFrame(rows).to_csv(f"data/stream/{file_name}", index=False, header=False)
-    subprocess.run(["docker", "compose", "exec", "-T", "namenode", "hdfs", "dfs", "-put",
-                    f"/input/stream/{file_name}", f"/movie_tv/stream/{folder}/"], check=True)
-    os.remove(f"data/stream/{file_name}")
-    print("Uploaded", len(rows), "rows to HDFS:", folder)
+
+    timestamp = time.strftime("%Y%m%d-%H%M%S")
+    file_name = f"{folder}-{timestamp}.csv"
+    local_file = f"data/stream/{file_name}"
+
+    data = pd.DataFrame(rows)
+    data.to_csv(local_file, index=False, header=False)
+
+    command = [
+        "docker", "compose", "exec", "-T", "namenode",
+        "hdfs", "dfs", "-put",
+        f"/input/stream/{file_name}",
+        f"/movie_tv/stream/{folder}/",
+    ]
+    subprocess.run(command, check=True)
+    os.remove(local_file)
 
 
 pageviews = []
@@ -35,7 +44,8 @@ edits = []
 last_upload = time.time()
 
 while True:
-    for messages in consumer.poll(timeout_ms=1000).values():
+    batch = consumer.poll(timeout_ms=1000)
+    for messages in batch.values():
         for message in messages:
             row = json.loads(message.value)
             if message.topic == "pageviews":
@@ -43,7 +53,8 @@ while True:
             else:
                 edits.append(row)
 
-    if time.time() - last_upload > config.UPLOAD_EVERY_MINUTES * 60 or len(pageviews) > 100_000:
+    elapsed = time.time() - last_upload
+    if elapsed > config.UPLOAD_EVERY_MINUTES * 60 or len(pageviews) > 100_000:
         upload("pageviews", pageviews)
         upload("edits", edits)
         consumer.commit()

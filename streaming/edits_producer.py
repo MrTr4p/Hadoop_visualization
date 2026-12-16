@@ -1,4 +1,3 @@
-
 import json
 import time
 from datetime import datetime, timezone
@@ -9,13 +8,20 @@ from kafka import KafkaProducer
 import config
 
 producer = KafkaProducer(bootstrap_servers=config.KAFKA_SERVER)
-articles = set(open("data/articles.txt", encoding="utf-8").read().splitlines())
 stream_url = "https://stream.wikimedia.org/v2/stream/recentchange"
+
+with open("data/articles.txt", encoding="utf-8") as file:
+    articles = set(file.read().splitlines())
 
 while True:
     try:
-        response = requests.get(stream_url, stream=True, timeout=60,
-                                headers={"User-Agent": "MovieTVInterest/1.0"})
+        response = requests.get(
+            stream_url,
+            stream=True,
+            timeout=60,
+            headers={"User-Agent": "MovieTVInterest/1.0"},
+        )
+
         for line in response.iter_lines():
             if not line.startswith(b"data: "):
                 continue
@@ -33,9 +39,8 @@ while True:
                 "user": event.get("user", ""),
                 "bot": event.get("bot", False),
             }
-            producer.send("edits", json.dumps(edit).encode())
+            message = json.dumps(edit).encode()
+            producer.send("edits", message)
             producer.flush()
-            print("Edit:", edit)
-    except Exception as error:
-        print("Connection lost:", error)
+    except Exception:
         time.sleep(10)

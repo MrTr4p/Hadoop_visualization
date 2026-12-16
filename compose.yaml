@@ -35,7 +35,7 @@ services:
     image: apache/hadoop:3.5.0
     hostname: namenode
     command: ["hdfs", "namenode"]
-    restart: unless-stopped
+    restart: "no"
     environment:
       <<: *hadoop-env
       ENSURE_NAMENODE_DIR: /data/dfs/name
@@ -58,7 +58,7 @@ services:
     image: apache/hadoop:3.5.0
     hostname: datanode
     command: ["hdfs", "datanode"]
-    restart: unless-stopped
+    restart: "no"
     environment: *hadoop-env
     ports:
       - "127.0.0.1:9864:9864"
@@ -77,7 +77,7 @@ services:
   hive:
     image: apache/hive:4.0.1
     hostname: hive
-    restart: unless-stopped
+    restart: "no"
     environment:
       SERVICE_NAME: hiveserver2
       DB_DRIVER: derby
@@ -111,7 +111,7 @@ services:
   kafka:
     image: apache/kafka:4.1.0
     hostname: kafka
-    restart: unless-stopped
+    restart: "no"
     environment:
       KAFKA_HEAP_OPTS: -Xmx512m -Xms512m
     volumes:
