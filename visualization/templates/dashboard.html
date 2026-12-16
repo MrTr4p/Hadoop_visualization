@@ -1,0 +1,241 @@
+{% macro edits_table() %}
+  <table class="list">
+    <thead><tr><th>Recent edits</th><th>Time (UTC)</th></tr></thead>
+    <tbody>
+      {% for edit in edits %}
+        <tr>
+          <td title="{{ edit.article }}">{{ edit.article|replace('_', ' ') }}</td>
+          <td>{{ edit.day[6:] }}/{{ edit.day[4:6] }} · {{ edit.time }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if not edits %}
+    <p class="empty">No edits received yet for the tracked articles.</p>
+  {% endif %}
+{% endmacro %}
+
+{% macro change(value, note) %}
+  {% if value is not none %}
+    <small class="{{ 'up' if value >= 0 else 'down' }}">
+      {{ '↑' if value >= 0 else '↓' }} {{ '%.2f' % value|abs }}% <span>{{ note }}</span>
+    </small>
+  {% endif %}
+{% endmacro %}
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="300">
+  <title>Wikipedia pageviews · Film &amp; TV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <script src="{{ url_for('static', filename='plotly.min.js') }}"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div class="brand">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="10" r="6.5" />
+            <path d="M5.5 10h13M12 3.5c2 2 2.8 4.2 2.8 6.5S14 14.5 12 16.5M12 3.5C10 5.5 9.2 7.7 9.2 10s.8 4.5 2.8 6.5M12 16.5V21M8 21h8" />
+          </svg>
+          Wiki Pulse
+        </div>
+
+        <nav aria-label="Dashboard sections">
+          <a class="nav-main" href="#overview">
+            Overview
+            {% if edits %}<span class="badge">+{{ edits|length }}</span>{% endif %}
+          </a>
+
+          <div class="nav-group">Analysis</div>
+          <a class="nav-sub" href="#patterns">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></svg>
+            Weekly patterns
+          </a>
+          <a class="nav-sub" href="#changes">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M5 15l4-5 4 3 6-7" /></svg>
+            Daily changes
+          </a>
+        </nav>
+
+        <footer>
+          English Wikipedia, Film &amp; TV articles. Pageviews are daily totals; edits arrive separately.
+        </footer>
+      </div>
+    </aside>
+
+    <main>
+      <header id="overview" class="topbar">
+        <div>
+          <h1>Overview</h1>
+          {% if waiting %}
+            <p>Waiting for pageviews from Hive.</p>
+          {% else %}
+            <p>Film &amp; TV articles on English Wikipedia · {{ summary.start|date }} – {{ summary.end|date }}</p>
+          {% endif %}
+        </div>
+        <div class="status"><span class="pulse"></span>Updated {{ updated }}</div>
+      </header>
+
+      {% if not waiting %}
+      <div class="kpis">
+        <div class="kpi green">
+          <span>Total pageviews</span>
+          <strong>{{ summary.total|short_number }}</strong>
+          <small class="neutral">Since {{ summary.start|date }}</small>
+        </div>
+        <div class="kpi yellow">
+          <span>Views on {{ summary.end|date }}</span>
+          <strong>{{ summary.latest|number }}</strong>
+          {{ change(summary.latest_change, "vs day before") }}
+        </div>
+        <div class="kpi pink">
+          <span>7-day average</span>
+          <strong>{{ summary.average|number }}</strong>
+          {{ change(summary.average_change, "vs a week ago") }}
+        </div>
+        <div class="kpi cyan">
+          <span>Articles tracked</span>
+          <strong>{{ summary.articles|number }}</strong>
+          <small class="neutral">{{ summary.articles_latest|number }} reported on the latest day</small>
+        </div>
+      </div>
+
+      <div class="grid-main">
+        <section class="card tint-green">
+          <div class="card-head">
+            <div>
+              <h2>Daily pageviews</h2>
+              <p>Compare views in this period with the one before it</p>
+            </div>
+            <form method="get">
+              <select name="days" class="pill" aria-label="Period" onchange="this.form.submit()">
+                {% for value, label in ranges.items() %}
+                  <option value="{{ value }}" {% if value == days %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </form>
+          </div>
+          <div class="plot">{{ daily_chart|safe }}</div>
+          <div class="legend">
+            <span><i class="swatch green"></i>This period</span>
+            <span><i class="swatch magenta"></i>Previous period</span>
+          </div>
+        </section>
+
+        <section class="card tint-pink side">
+          <div class="side-top">
+            <span class="eyebrow">Views in the last 30 days</span>
+            <strong class="big">{{ summary.last_30_days|short_number }}</strong>
+            <p>Daily pageviews</p>
+            <div class="plot">{{ last_month_chart|safe }}</div>
+          </div>
+          {{ edits_table() }}
+        </section>
+      </div>
+
+      <div class="grid-bottom">
+        <section class="card tint-pink table-card">
+          <div class="card-head">
+            <div>
+              <h2>Top articles</h2>
+              <p>Most viewed pages over the full period</p>
+            </div>
+          </div>
+          <table class="data">
+            <thead><tr><th>Article</th><th>Pageviews</th><th>Share</th></tr></thead>
+            <tbody>
+              {% for name, total, share in top_articles %}
+                <tr>
+                  <td>
+                    <div class="article">
+                      <span class="thumb t{{ loop.index0 % 4 }}">{{ loop.index }}</span>
+                      <span title="{{ name }}">{{ name }}</span>
+                    </div>
+                  </td>
+                  <td>{{ total|number }}</td>
+                  <td>{{ '%.2f'|format(share) }}%</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card tint-green">
+          <div class="card-head ruled">
+            <div>
+              <h2>Views the next day</h2>
+              <p>Each article's views compared with the day before</p>
+            </div>
+          </div>
+          <div class="plot">{{ next_day_chart|safe }}</div>
+        </section>
+      </div>
+
+      <h2 id="patterns" class="section-title">Weekly patterns</h2>
+      <div class="grid-main">
+        <section class="card tint-green">
+          <div class="card-head">
+            <div>
+              <h2>Weekdays by month</h2>
+              <p>Darker squares mean more views. Hover for the median.</p>
+            </div>
+          </div>
+          <div class="plot">{{ heatmap_chart|safe }}</div>
+        </section>
+
+        <section class="card tint-pink">
+          <div class="card-head">
+            <div>
+              <h2>Typical views by weekday</h2>
+              <p>Median daily views per article across all months</p>
+            </div>
+          </div>
+          <div class="plot">{{ weekday_chart|safe }}</div>
+        </section>
+      </div>
+
+      <h2 id="changes" class="section-title">Daily changes</h2>
+      <div class="grid-main">
+        <section class="card tint-green">
+          <div class="card-head">
+            <div>
+              <h2>{{ peak.name }} on its busiest day</h2>
+              <p>Up to two weeks on either side of the peak</p>
+            </div>
+          </div>
+          <div class="plot">{{ peak_chart|safe }}</div>
+        </section>
+
+        <section class="card tint-pink side">
+          <div class="side-top">
+            <span class="eyebrow">Busiest single day</span>
+            <strong class="big">{{ peak.max()|number }}</strong>
+            <p>{{ peak.name }} · {{ peak.idxmax()|date }}</p>
+          </div>
+          <table class="list">
+            <thead><tr><th>Top days around the peak</th><th>Views</th></tr></thead>
+            <tbody>
+              {% for day, count in peak.nlargest(6).items() %}
+                <tr><td>{{ day|date }}</td><td>{{ count|number }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </section>
+      </div>
+      {% else %}
+      <section class="card tint-pink side">
+        {{ edits_table() }}
+      </section>
+      {% endif %}
+    </main>
+  </div>
+</body>
+</html>

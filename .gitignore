@@ -9,3 +9,4 @@ data/stream/
 data/last_day.txt
 model/saved_models/
 logs/
+visualization/static/plotly.min.js

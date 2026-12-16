@@ -155,7 +155,7 @@
 <circle cx="412" cy="726" r="14" fill="#1f2937" stroke="#fff" stroke-width="3"/>
 <text x="412" y="731" class="num">8</text>
 <text x="470" y="845" class="name">Visualization</text>
-<text x="470" y="865" class="file">visualization.ipynb</text>
+<text x="470" y="865" class="file">dashboard.py</text>
 <use href="#gear" x="150" y="770"/>
 <text x="150" y="845" class="name">config.py</text>
 <text x="150" y="865" class="file">dates, intervals</text>
