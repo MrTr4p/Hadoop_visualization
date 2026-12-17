@@ -28,6 +28,10 @@ LEFT JOIN (SELECT article, day, COUNT(*) AS edits FROM edits GROUP BY article, d
   ON v.article = e.article AND v.day = e.day
 ORDER BY v.article, v.day;
 
+INSERT OVERWRITE LOCAL DIRECTORY '/exports/hive/latest_edits'
+ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
+SELECT article, day, edit_time, user_name, bot FROM edits ORDER BY day DESC, edit_time DESC LIMIT 10;
+
 INSERT OVERWRITE LOCAL DIRECTORY '/exports/hive/articles'
 ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
 SELECT article, SUM(views) AS total_views FROM daily_views GROUP BY article ORDER BY total_views DESC;

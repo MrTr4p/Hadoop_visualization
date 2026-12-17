@@ -1,6 +1,5 @@
-import subprocess
+import threading
 from datetime import datetime
-from io import StringIO
 from pathlib import Path
 
 import pandas as pd
@@ -11,7 +10,8 @@ from flask import Flask, render_template, request
 from plotly.offline import get_plotlyjs
 
 HERE = Path(__file__).parent
-HIVE_FILE = HERE.parent / "data/hive/model/000000_0"
+HIVE_DIR = HERE.parent / "data/hive"
+HIVE_DONE = HIVE_DIR / "last_run"
 PLOTLY_FILE = HERE / "static/plotly.min.js"
 
 GREEN = "#22a22a"
@@ -44,31 +44,40 @@ if not PLOTLY_FILE.exists():
     PLOTLY_FILE.write_text(get_plotlyjs(), encoding="utf-8")
 
 
-def read_hive():
-    if not HIVE_FILE.exists():
-        return pd.DataFrame()
+def read_export(name, columns):
+    file = HIVE_DIR / name / "000000_0"
+    if not file.exists() or file.stat().st_size == 0:
+        return pd.DataFrame(columns=columns)
+    return pd.read_csv(file, names=columns, dtype=str)
 
-    hive = pd.read_csv(HIVE_FILE, names=["article", "date", "views", "edits"])
-    hive["date"] = pd.to_datetime(hive["date"].astype(str), format="%Y%m%d")
+
+def read_views():
+    hive = read_export("model", ["article", "date", "views", "edits"])
+    hive["date"] = pd.to_datetime(hive["date"], format="%Y%m%d")
+    hive["views"] = pd.to_numeric(hive["views"])
     hive["article"] = hive["article"].str.replace("_", " ")
     return hive.pivot(index="date", columns="article", values="views")
 
 
-def read_hdfs_edits():
-    command = [
-        "docker", "compose", "exec", "-T", "namenode",
-        "hdfs", "dfs", "-cat", "/movie_tv/stream/edits/*",
-    ]
-    result = subprocess.run(command, cwd=HERE.parent, capture_output=True, text=True)
-    if not result.stdout:
-        return []
-
-    edits = pd.read_csv(StringIO(result.stdout), names=["article", "day", "time", "user", "bot"], dtype=str)
-    edits = edits.sort_values(["day", "time"], ascending=False).head(10)
-    return edits.to_dict("records")
+hive = {"version": None}
+hive_lock = threading.Lock()
 
 
-views = read_hive()
+def load_hive():
+    if HIVE_DONE.exists():
+        version = HIVE_DONE.stat().st_mtime
+    else:
+        version = 0
+
+    with hive_lock:
+        if hive["version"] != version:
+            hive["views"] = read_views()
+            hive["edits"] = read_export("latest_edits", ["article", "day", "time", "user", "bot"]).to_dict("records")
+            hive["version"] = version
+    return hive["views"], hive["edits"]
+
+
+load_hive()
 app = Flask(__name__)
 
 
@@ -128,7 +137,7 @@ def find_peak(all_views):
 
 def weekday_rows(all_views):
     rows = all_views.stack().reset_index(name="views")
-    rows["weekday"] = rows["date"].dt.dayofweek
+    rows["weekday"] = rows["date"].dt.day_of_week
     rows["month"] = rows["date"].dt.month
     return rows
 
@@ -203,8 +212,11 @@ def peak_chart(peak):
 
 @app.route("/")
 def dashboard():
-    edits = read_hdfs_edits()
-    updated = datetime.now().strftime("%d %b, %H:%M")
+    views, edits = load_hive()
+    if hive["version"]:
+        updated = datetime.fromtimestamp(hive["version"]).strftime("%d %b, %H:%M")
+    else:
+        updated = "never"
 
     if views.empty:
         return render_template("dashboard.html", waiting=True, updated=updated, edits=edits)
